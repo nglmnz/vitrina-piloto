@@ -250,32 +250,38 @@ const CURATORIAL_DATA = {
     [
       "2008-01-03",
       "Matías Catrileo",
-      "La Araucanía · Chile"
+      "La Araucanía · Chile",
+      "El prototipo recoge su muerte durante un conflicto territorial mapuche, y plantea la pregunta por el uso de la fuerza y la responsabilidad institucional."
     ],
     [
       "2016-08-22",
       "Macarena Valdés",
-      "Tranguil · Chile"
+      "Tranguil · Chile",
+      "El artículo aborda su muerte en el contexto de la oposición comunitaria a un proyecto hidroeléctrico. No se establece aquí la causa ni la responsabilidad."
     ],
     [
       "2018",
       "Nazildo dos Santos Brito",
-      "Pará · Brasil"
+      "Pará · Brasil",
+      "El relato histórico lo vincula con la defensa comunitaria frente a impactos de la agroindustria de palma."
     ],
     [
       "2018-11-14",
       "Camilo Catrillanca",
-      "Temucuicui · Chile"
+      "Temucuicui · Chile",
+      "La pieza registra su muerte en el contexto de violencia institucional y conflicto territorial mapuche."
     ],
     [
       "2022-06",
       "Dom Phillips y Bruno Pereira",
-      "Valle del Javarí · Brasil"
+      "Valle del Javarí · Brasil",
+      "El relato documenta los riesgos de investigar y comunicar conflictos relacionados con territorios indígenas amazónicos."
     ],
     [
       "2024-11-08",
       "Julia Chuñil",
-      "Los Ríos · Chile"
+      "Los Ríos · Chile",
+      "El artículo registra su desaparición en 2024 en el contexto de la defensa territorial. El estado posterior de la investigación no se afirma aquí."
     ]
   ],
   "mechanisms": [
@@ -355,6 +361,8 @@ function mountCuratorial(p) {
  const d=CURATORIAL_DATA,e=escapeHTML,section=document.getElementById('evidence');
  if(!section||!['tecno','arq','bosque','derecha'].includes(p.id))return;
  const el=document.createElement('div');el.className='curatorial';el.lang='es';
+ const restoredTitles={tecno:'Tecnopopulismo en Facebook: la estrategia de Franco Parisi',arq:'Arquitectura hostil: cartografía de la exclusión en Santiago Centro',bosque:'Defender la tierra: violencia contra activistas medioambientales y herramientas para su defensa'};
+ if(restoredTitles[p.id])document.querySelector('.reading h1').textContent=restoredTitles[p.id];
  const note=(s)=>`<p class="cur-note">${e(s)}</p>`;
  const cards=(a)=>`<div class="cur-grid">${a.map(([title,desc])=>`<div class="cur-card"><h4>${e(title)}</h4><p>${e(desc)}</p></div>`).join('')}</div>`;
  const stats=(a)=>`<div class="cur-grid cur-stats">${a.map(([n,s])=>`<div class="cur-card"><strong>${e(n)}</strong><span>${e(s)}</span></div>`).join('')}</div>`;
@@ -367,7 +375,7 @@ function mountCuratorial(p) {
  }
  const interactive=`<div class="cur-controls" role="group" aria-label="Cambiar vista"></div><div class="cur-output" aria-live="polite"></div>`;
  if(p.id==='tecno'){
-  el.innerHTML=`<div class="section-kicker">Exploración · análisis mixto</div><h2>De la publicación al vínculo</h2>${stats([['220','publicaciones seleccionadas'],['200','comentarios seleccionados'],['52,7 %','tono cercano · 116/220'],['65,5 %','sin antagonismo · 144/220']])}<p>Las dos últimas cifras corresponden a la tabla 2, ya contrastada en la revisión editorial del 11 de noviembre. El gráfico anterior permite cambiar entre tono y antagonismo.</p>${disclosure('Economía de los afectos · reconstrucción del piloto',`${note('Serie histórica del prototipo, pendiente de cotejo con las tablas originales y sus denominadores. Los promedios de reacciones no son mediciones de emociones ni de intención de voto. No usar como resultados verificados.')}<div id="cur-reactions">${interactive}</div>`)}${disclosure('El fenómeno espejo · códigos de comentarios',`${note('Recuentos recuperados del piloto anterior, pendientes de cotejo. Base histórica: 200 comentarios; un comentario puede recibir varios códigos. No se deben sumar como personas ni convertir en porcentajes sin comprobar el esquema de codificación.')} ${bars(d.comments,'codificaciones',30)}`)}<p class="chart-caption">La consulta de publicaciones individuales, cruces y series temporales requiere la base original. Esta pieza no simula un dashboard Shiny.</p>`;
+  el.innerHTML=`<div class="section-kicker">Exploración · análisis mixto</div><h2>De la publicación al vínculo</h2>${stats([['220','publicaciones seleccionadas'],['200','comentarios seleccionados'],['52,7 %','tono cercano · 116/220'],['65,5 %','sin antagonismo · 144/220']])}<p>Las dos últimas cifras corresponden a la tabla 2, ya contrastada en la revisión editorial del 11 de noviembre. El gráfico anterior permite cambiar entre tono y antagonismo.</p>${disclosure('Formatos y protagonismo · datos históricos',`${note('Cifras de la maqueta anterior; los porcentajes de formato presentan discrepancias de redondeo en la revisión editorial y se mantienen separados de la tabla cotejada.')}${stats([['62,7 %','publicaciones en video · pendiente'],['82,3 %','Parisi como protagonista único · pendiente']])}`)}${disclosure('Economía de los afectos · reconstrucción del piloto',`${note('Serie histórica del prototipo, pendiente de cotejo con las tablas originales y sus denominadores. Los promedios de reacciones no son mediciones de emociones ni de intención de voto. No usar como resultados verificados.')}<div id="cur-reactions">${interactive}</div>`)}${disclosure('El fenómeno espejo · códigos de comentarios',`${note('Recuentos recuperados del piloto anterior, pendientes de cotejo. Base histórica: 200 comentarios; un comentario puede recibir varios códigos. No se deben sumar como personas ni convertir en porcentajes sin comprobar el esquema de codificación.')} ${bars(d.comments,'codificaciones',30)}`)}<p class="chart-caption">La consulta de publicaciones individuales, cruces y series temporales requiere la base original. Esta pieza no simula un dashboard Shiny.</p>`;
   section.append(el);switcher(el.querySelector('#cur-reactions'),d.reactions,item=>`<h4>${e(item.label)} · promedio histórico por temática</h4>${bars(item.rows,'reacciones',Math.max(...item.rows.map(r=>r[1])))}<p class="chart-caption">Escala relativa al máximo de esta reacción; comparar números, no longitudes entre pestañas.</p>`);
  }else if(p.id==='arq'){
   const points=d.points.map(([name,lat,lon],i)=>{const x=8+(lon+70.679)/.045*84,y=9+(-33.433-lat)/.028*80;return `<button type="button" class="cur-point" style="left:${x}%;top:${y}%" data-point="${i}" aria-label="${e(name)}; referencia aproximada">${i+1}</button>`;}).join('');
@@ -375,7 +383,7 @@ function mountCuratorial(p) {
   section.append(el);const select=el.querySelector('select'),out=el.querySelector('.cur-selection');function pick(i){select.value=String(i);el.querySelectorAll('.cur-point').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.point===i)));out.textContent=`${i+1} · ${d.points[i][0]}. Referencia histórica aproximada; dispositivo y coordenadas pendientes de verificación.`;}el.querySelectorAll('.cur-point').forEach(b=>b.onclick=()=>pick(+b.dataset.point));select.onchange=()=>{if(select.value!=='')pick(+select.value);else{out.textContent='Selecciona una referencia.';el.querySelectorAll('.cur-point').forEach(b=>b.setAttribute('aria-pressed','false'));}};
  }else if(p.id==='bosque'){
   el.innerHTML=`<div class="section-kicker">Documental · pieza invitada CESI</div><h2>Defender la tierra: casos y mecanismos</h2>${note('Recorrido histórico reconstruido desde el prototipo basado en el artículo de 2025. No es un seguimiento judicial actualizado ni asesoramiento jurídico. Los casos, fechas y alcances deben cotejarse antes de la edición definitiva.')} ${interactive}`;
-  section.append(el);switcher(el,[{label:'Cronología de casos'},{label:'Mecanismos de defensa'}],item=>item.label==='Cronología de casos'?`<ol class="cur-timeline">${d.cases.map(([date,name,place])=>`<li><time>${e(date)}</time><h4>${e(name)}</h4><p>${e(place)}</p><span class="chart-caption">Referencia histórica · estado actual no verificado</span></li>`).join('')}</ol>`:`<div>${d.mechanisms.map(([title,desc,question])=>disclosure(title,`<p>${e(desc)}</p><p><strong>Pregunta de lectura:</strong> ${e(question)}</p>`)).join('')}</div>`);
+  section.append(el);switcher(el,[{label:'Cronología de casos'},{label:'Mecanismos de defensa'}],item=>item.label==='Cronología de casos'?`<ol class="cur-timeline">${d.cases.map(([date,name,place,description])=>`<li><time>${e(date)}</time><h4>${e(name)}</h4><p>${e(place)}</p><p>${e(description)}</p><span class="chart-caption">Referencia histórica · estado actual no verificado</span></li>`).join('')}</ol>`:`<div>${d.mechanisms.map(([title,desc,question])=>disclosure(title,`<p>${e(desc)}</p><p><strong>Pregunta de lectura:</strong> ${e(question)}</p>`)).join('')}</div>`);
  }else{
   document.querySelector('.reading h1').textContent='Cuando el movimiento feminista no representa';
   const lead=document.querySelector('.reading .lead');lead.textContent='Mapa de subjetividades y recorridos de voto en la investigación de Gabriela Mardones Gómez.';

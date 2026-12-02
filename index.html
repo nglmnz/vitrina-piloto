@@ -125,6 +125,12 @@
       </div>
     </section>
 
+    <section class="section" id="agenda">
+      <div class="section-kicker" data-i18n="agendaKicker">Vida académica · UAH</div>
+      <h2 data-i18n="agendaTitle">La vitrina fuera de la pantalla.</h2>
+      <p data-i18n="agendaLead">Una puerta interdisciplinaria a talleres, recorridos, coloquios, seminarios y conversaciones: conecta investigaciones con encuentros. Explora el prototipo de agenda; las actividades aún no están confirmadas.</p>
+      <a class="pill primary" id="agendaExplore" href="agenda.html" data-i18n="agendaExplore">Explorar Agenda UAH ↗</a>
+    </section>
     <section class="section alt" id="instituciones">
       <div class="section-head">
         <div>
@@ -192,6 +198,7 @@
       if(!I18N[next]) next='es';
       lang = next;
       document.getElementById('agendaLink').href='agenda.html?lang='+lang;
+      document.getElementById('agendaExplore').href='agenda.html?lang='+lang;
       try{localStorage.setItem('vitrina-lang',lang);}catch(e){}
       document.title=t('pageTitle');
       document.querySelector('meta[name="description"]').content=t('meta');
