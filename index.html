@@ -23,6 +23,7 @@
       <a href="#profundidad" data-i18n="navDepth">Profundidad</a>
       <a href="#instituciones" data-i18n="navInstitutions">Instituciones</a>
       <a href="#proceso" data-i18n="navProcess">Proceso</a>
+      <a id="agendaLink" href="agenda.html" data-i18n="navAgenda">Agenda UAH</a>
       <div class="control-group">
         <button class="control lang active" data-lang="es" aria-label="Español">ES</button>
         <button class="control lang" data-lang="pt" aria-label="Português">PT</button>
@@ -171,6 +172,9 @@
 
   <script src="content.js"></script>
   <script>
+    const legacyRoutes={"#/parisi":"tecno","#/hostil":"arq","#/defender":"bosque","#/trayectorias":"derecha","#/sustancia":"sustancia"};
+    if(location.hash==="#/agenda"||location.hash==="#/pantalla")location.replace("agenda.html"+location.search);
+    else if(legacyRoutes[location.hash])location.replace("articulo.html?id="+legacyRoutes[location.hash]+(new URLSearchParams(location.search).has("lang")?"&lang="+encodeURIComponent(new URLSearchParams(location.search).get("lang")):""));
     const els = {
       cards:document.getElementById('cards'),
       count:document.getElementById('countLabel'),
@@ -187,6 +191,7 @@
     function setLanguage(next){
       if(!I18N[next]) next='es';
       lang = next;
+      document.getElementById('agendaLink').href='agenda.html?lang='+lang;
       try{localStorage.setItem('vitrina-lang',lang);}catch(e){}
       document.title=t('pageTitle');
       document.querySelector('meta[name="description"]').content=t('meta');
