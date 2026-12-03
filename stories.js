@@ -1,42 +1,41 @@
 /* Lecturas editoriales de Vitrina. Fuentes y límites en cada pieza. */
 const STORIES = {
   "sustancia": {
-    "headline": "¿Basta con contar las horas de pantalla?",
-    "intro": "El teléfono puede registrar cuánto lo usamos. Entender nuestra relación con él exige otra pregunta: ¿qué ocurre cuando cuesta dejar de revisarlo? Esta tesis desplaza la atención desde el reloj hacia las disposiciones y prácticas que organizan la vida digital.",
+    "headline": "¿Cómo habita la tecnología una generación universitaria?",
+    "intro": "Un estudiante puede pasar ocho horas frente a una pantalla, verificar críticamente las respuestas de la IA y, aun así, tener dificultades para desconectarse. Esta investigación explora la vida digital de estudiantes de primer año: las disposiciones que traen consigo, las prácticas que despliegan y su asociación con el malestar psicofísico.",
     "original": "La compulsividad, no el tiempo: habitus tecnológico y deterioro de la salud mental en estudiantes universitarios de primer año",
     "sections": [
       {
-        "title": "Del tiempo al vínculo con la tecnología",
+        "title": "Más allá de las horas: pensar el habitus tecnológico",
         "paragraphs": [
-          "Un mismo número de horas puede reunir actividades y experiencias distintas. La investigación de Ángel Muñoz estudia esa diversidad en estudiantes de primer año: combina tiempo de pantalla, prácticas digitales, relación con la inteligencia artificial y un índice de deterioro de salud mental.",
-          "La entrada editorial de Vitrina es una pregunta cotidiana. Cuando revisamos el teléfono de manera reiterada, ¿qué información pierde un diagnóstico de la vida digital basado únicamente en la duración? El estudio permite explorar esa pregunta, sin convertir un cuestionario en una evaluación clínica."
+          "¿Qué significa crecer con dispositivos que median la socialización, la identidad y el aprendizaje? Desde el concepto de habitus de Pierre Bourdieu, la tesis propone entender la tecnología como un conjunto de disposiciones incorporadas: revisar el celular, prolongar una pausa, buscar validación o recurrir a IA para resolver una tarea.",
+          "El marco conecta la adultez emergente de Arnett con el capital mental, la delegación cognitiva y la crítica de la datificación de Zuboff y Varoufakis. Estas perspectivas permiten interpretar los datos, no son mecanismos causales demostrados por la encuesta.",
+          "La pregunta no es si la tecnología es buena o mala. Es qué formas de relación con ella aparecen en estudiantes universitarios y qué se asocia con el deterioro de salud mental."
         ],
         "ref": 0
       },
       {
-        "title": "Lo que muestra el modelo",
+        "title": "Exploración de resultados",
         "paragraphs": [
-          "La tabla 9 analiza 214 casos. En ese modelo, el índice de uso compulsivo (IDA) presenta una asociación positiva y estadísticamente significativa con el índice de deterioro de salud mental, considerando las otras variables incluidas. El tiempo de pantalla no alcanza significación estadística (p = 0,479).",
-          "Ese contraste sostiene el giro del relato: mirar la forma de relacionarse con la tecnología. Pero que el tiempo no resulte significativo en este modelo no demuestra que carezca de importancia en cualquier situación. Tampoco demuestra que la compulsividad provoque el malestar: la medición transversal no establece qué ocurrió primero.",
-          "El modelo tiene un R² de 0,198. Queda una parte importante de la variación sin explicar. La evidencia invita a ampliar las preguntas sobre bienestar digital, no a reducirlo todo a una única variable."
+          "La evidencia permite recorrer ocho dimensiones, con sus bases y límites."
         ],
         "ref": 1
       }
     ],
-    "method": "Estudio cuantitativo, no experimental y transversal, con muestreo por conveniencia. Se aplicaron 293 cuestionarios y se conservaron 276 válidos, en cinco agrupaciones de carreras de la Universidad Alberto Hurtado. El instrumento tiene 50 ítems. Los 214 casos del modelo de regresión son un subconjunto: no deben confundirse con el total de cuestionarios válidos.",
-    "limits": "La muestra no es probabilística y no representa a todo el estudiantado universitario. Los índices son medidas del estudio, no diagnósticos clínicos. Una asociación no determina causalidad ni su dirección. Incluir género como variable de control tampoco constituye por sí mismo una prueba de moderación.",
-    "closing": "La pregunta que queda abierta es cómo acompañar prácticas digitales que se vuelven difíciles de regular. Para una universidad, esta lectura puede abrir una conversación sobre bienestar y vida cotidiana; evaluar una intervención requeriría otro diseño.",
+    "method": "Estudio cuantitativo, transversal, no experimental y por conveniencia. Aplicación presencial en cinco agrupaciones de carreras de la Universidad Alberto Hurtado, mediante cuestionario de 50 preguntas; 293 recolectados, 276 válidos según metodología. Digitalización con R Shiny y limpieza en RStudio. El estudio utilizó consentimiento informado y anonimato. Los perfiles de k-means suman 245 casos y la regresión n=214.",
+    "limits": "No hay base de microdatos en esta actualización; se reproducen agregados del manuscrito. Algunas tablas y figuras reportan n=277, en tensión con el N=276 metodológico; algunas proporciones no cierran al 100 %. Se requiere conciliar con la base antes de recalcular. Los datos no representan a toda la universidad ni permiten afirmar causalidad, moderación o trayectorias individuales. Los porcentajes de ítems no son diagnósticos.",
+    "closing": "¿Cómo diseñar un entorno universitario que apoye la autorregulación y la agencia sin sustituir el vínculo humano?",
     "sources": [
       {
-        "label": "Método: pp. 14–15 de la versión de revisión; instrumento e índices, pp. 17–18.",
+        "label": "Marco teórico y pregunta, pp. 3–13; metodología, pp. 14–15.",
         "page": null
       },
       {
-        "label": "Tabla 9, p. 31 de la versión de revisión; limitaciones, p. 36.",
+        "label": "Tablas 1–9 e ilustraciones 2–6, pp. 16–31; discusión y conclusiones, pp. 31–36.",
         "page": null
       }
     ],
-    "provenance": "La fuente es un DOCX: las páginas corresponden a la versión renderizada para revisión editorial y pueden variar al abrirlo. Su portada conserva un título anterior; aquí se utiliza el título confirmado por el autor. No se ha modificado el documento original."
+    "provenance": "Fuente: seminario de grado de Ángel Muñoz, profesor guía Claudio Ramos Zincke, Sociología UAH, julio de 2026, formato Persona y Sociedad; DOCX aportado en esta conversación. La portada contiene el título previo Habitus Tecnológico y conexión cuerpo-mente; se mantiene el título editorial confirmado anteriormente. Las páginas corresponden a la versión renderizada. No se ofrecen originales ni microdatos."
   },
   "tecno": {
     "headline": "No todo es confrontación: la cercanía en el Facebook de Parisi",
