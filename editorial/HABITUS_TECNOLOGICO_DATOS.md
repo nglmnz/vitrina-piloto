@@ -6,7 +6,7 @@ Fuente única: sg_final_v01(2).docx aportado por el autor, julio de 2026. Se ley
 - Tabla 1 p.16: cinco carreras, n=276.
 - Tabla 2 pp.17–18: índices y confiabilidad.
 - Tablas 3–6 pp.19–23: porcentajes fuertes y n tal como aparecen; agrupaciones de navegación, atención y cuerpo son editoriales.
-- Ilustración 2 p.24: top 3 IA y distribución de número de herramientas; respuesta múltiple.
+- Ilustración 2 p.24: 11 herramientas/categorías IA y distribución de número de herramientas; respuesta múltiple.
 - Ilustraciones 4–5 pp.26–27: edad de inicio por género, redes, aprobación parental; n=264 para edad de inicio en redes. Gráfico de RRSS reporta N=277.
 - Tabla 7 e ilustración 6 pp.28–29: acuerdo y preferencias, P42 n=275.
 - Tabla 8 p.30: perfiles 64+75+106=245, medias de grupos, no individuos. Variables del clustering estandarizadas; gráfico muestra medias originales.

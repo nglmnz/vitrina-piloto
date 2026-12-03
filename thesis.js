@@ -151,6 +151,38 @@ const THESIS_DATA={
     [
       "NotebookLM",
       31.4
+    ],
+    [
+      "Claude",
+      9.4
+    ],
+    [
+      "DeepSeek",
+      7.9
+    ],
+    [
+      "Llama (Meta)",
+      6.1
+    ],
+    [
+      "Copilot",
+      5.4
+    ],
+    [
+      "Canva Magic",
+      5.4
+    ],
+    [
+      "Perplexity",
+      4.7
+    ],
+    [
+      "Grok",
+      4.7
+    ],
+    [
+      "Otra",
+      0.7
     ]
   ],
   "toolCount": [
@@ -600,6 +632,8 @@ function mountThesis(p){
  const d=THESIS_DATA,e=escapeHTML,fmt=(n,k=1)=>n.toLocaleString('es-CL',{minimumFractionDigits:k,maximumFractionDigits:k}),source=s=>`<p class="chart-caption">Fuente: ${e(s)}</p>`;
  const note=s=>`<p class="cur-note">${e(s)}</p>`,stats=a=>`<div class="cur-grid cur-stats">${a.map(([n,s])=>`<div class="cur-card"><strong>${e(n)}</strong><span>${e(s)}</span></div>`).join('')}</div>`;
  const bars=(rows,{max=100,unit='%',digits=1}={})=>`<ul class="chart-rows thesis-bars">${rows.map(([label,n,extra])=>`<li><div class="chart-label"><span>${e(label)}${extra?`<small>${e(extra)}</small>`:''}</span><strong>${fmt(n,digits)} ${e(unit)}</strong></div><div class="bar-track" aria-hidden="true"><div style="width:${Math.max(0,Math.min(100,n/max*100))}%"></div></div></li>`).join('')}</ul>`;
+ const paired=rows=>`<div class="thesis-paired">${rows.map(([name,m,f])=>`<div class="thesis-pair"><strong>${e(name)}</strong>${[['Masculino',m],['Femenino',f]].map(([label,v])=>`<div class="chart-label"><span>${label}</span><strong>${fmt(v)} años</strong></div><div class="bar-track" aria-hidden="true"><div style="width:${v/15*100}%"></div></div>`).join('')}</div>`).join('')}</div>`;
+ const histogram=rows=>`<div class="thesis-histogram" role="img" aria-label="Distribución porcentual del número de herramientas utilizadas">${rows.map(([n,v])=>`<div class="thesis-hist-col"><span>${fmt(v)}%</span><div class="thesis-hist-track"><i style="height:${v/45*100}%"></i></div><strong>${e(n)}</strong></div>`).join('')}</div><p class="chart-caption">Eje horizontal: cantidad de herramientas distintas. Eje vertical: porcentaje de estudiantes.</p>${table(['Herramientas','Porcentaje'],rows.map(([n,v])=>[n,fmt(v)+' %']))}`;
  const items=rows=>bars(rows.map(([id,label,n,N])=>[label,n,id+' · n publicado='+N]));
  const panel=id=>`<div class="thesis-panel" id="${id}"><div class="cur-controls" role="group" aria-label="Cambiar indicador"></div><div class="cur-output" aria-live="polite"></div></div>`;
  const chapter=(id,title,body)=>`<section class="thesis-chapter" id="${id}"><div class="section-kicker">Habitus tecnológico · ${e(id.split('-')[1])}</div><h2>${e(title)}</h2>${body}</section>`;
@@ -611,11 +645,11 @@ function mountThesis(p){
  }
  const sections=[
  chapter('ht-01','¿Quiénes son los estudiantes?',`<p>La entrada a la universidad es una transición identitaria y académica. La investigación estudia cinco agrupaciones de carreras de la UAH, con condiciones materiales y responsabilidades diversas. Más del 85 % recibe financiamiento estatal en cada carrera.</p>${stats([['293','cuestionarios recolectados'],['276','válidos según metodología'],['50','preguntas'],['5','agrupaciones de carreras']])}${panel('ht-careers')}${source('Tabla 1, p. 16; metodología, pp. 14–15. Comparaciones descriptivas, no efectos de carrera.')}`),
- chapter('ht-02','Una infancia mediada por dispositivos',`<p>Antes de llegar a la universidad, la relación con las pantallas ya tiene historia. El habitus, a partir de Bourdieu, permite pensar estas prácticas como disposiciones incorporadas por experiencia, no como decisiones aisladas.</p>${stats([['12,4 años','edad media de inicio en redes (n=264)'],['49,1 %','reporta haber necesitado aprobación parental']])}${panel('ht-trajectory')}${source('Ilustraciones 4 y 5, pp. 26–27. Medias retrospectivas; el gráfico original no estima el grupo trans/no binarie por su tamaño reducido. Necesitar aprobación no equivale a medir toda la mediación parental.')}<h3>El ecosistema de plataformas</h3>${panel('ht-platforms')}${source('Ilustraciones 2 y 5, pp. 24 y 27. Respuesta múltiple en plataformas y herramientas; no sumar como categorías excluyentes.')}`),
+ chapter('ht-02','Una infancia mediada por dispositivos',`<p>Antes de llegar a la universidad, la relación con las pantallas ya tiene historia. El habitus, a partir de Bourdieu, permite pensar estas prácticas como disposiciones incorporadas por experiencia, no como decisiones aisladas.</p>${stats([['12,4 años','edad media de inicio en redes (n=264)'],['49,1 %','reporta haber necesitado aprobación parental']])}${panel('ht-trajectory')}${source('Ilustraciones 4 y 5, pp. 26–27. Medias retrospectivas; el gráfico original no estima el grupo trans/no binarie por su tamaño reducido. Necesitar aprobación no equivale a medir toda la mediación parental.')}<h3>El ecosistema de plataformas</h3>${stats([['72,9 %','usa dos o más herramientas de IA'],['2,22','herramientas de IA en promedio'],['2','mediana de herramientas']])}${panel('ht-platforms')}${source('Ilustraciones 2 y 5, pp. 24 y 27. Respuesta múltiple en plataformas y herramientas; no sumar como categorías excluyentes.')}`),
  chapter('ht-03','La IA entre delegación y agencia',`<p>Delegar una tarea no equivale necesariamente a renunciar al juicio. El cuestionario distingue el uso instrumental de la IA y la vigilancia epistémica: verificar referencias, detectar errores, revisar la originalidad y reescribir. En los datos, los comportamientos de delegación más intensa son menos frecuentes que varias prácticas críticas.</p>${panel('ht-ia')}${source('Tablas 3 y 4, pp. 19–21. Presencia fuerte: a menudo o muchas veces. Se muestran porcentajes publicados por ítem y n reportado, sin recalcularlos.')}<p>La deuda cognitiva y el capital mental son lentes teóricas de la tesis. Estas respuestas no constituyen una prueba de pérdida de habilidades ni un examen de aprendizaje.</p>`),
  chapter('ht-04','La captura de la atención',`<p>La arquitectura económica de plataformas, discutida desde Zuboff y Varoufakis, permite preguntar por qué la atención se vuelve un recurso. La encuesta no observa directamente los algoritmos ni sus efectos causales, pero sí prácticas cotidianas: revisar sin notificaciones, extender una pausa y buscar validación.</p>${stats([['71,8 %','navegación no planificada'],['45,8 %','revisión mecánica'],['26,4 %','preocupación por desconexión (FOMO)']])}${panel('ht-attention')}${source('Tabla 5, pp. 21–22. Frecuencia fuerte; n publicado por ítem.')}`),
  chapter('ht-05','Cuando la saturación se expresa en el cuerpo',`<p>La investigación pone en diálogo la adaptación académica y la experiencia corporal. El cansancio físico asociado a las pantallas (58,1 %) aparece con más frecuencia que sentirse abrumado por textos (39 %). Estas prevalencias son compatibles con la interpretación cuerpo-mente, pero no establecen cuál aparece primero en el tiempo.</p>${panel('ht-body')}${source('Tabla 6, pp. 23–24. Presencia fuerte por ítem; agrupación visual cuerpo/vida académica de Vitrina.')}`),
- chapter('ht-06','Tres formas de habitar la tecnología',`<p>El análisis k-means identifica tres configuraciones a partir de cinco dimensiones estandarizadas. No son diagnósticos ni tipos fijos de persona. El resultado más interesante: tener más horas de pantalla no implica necesariamente mayor deterioro medio.</p>${stats([['245','casos de la tabla de perfiles'],['26,1 %','saturado-delegativo · n=64'],['30,6 %','hiperconectado-crítico · n=75'],['43,3 %','moderado-regulado · n=106']])}${panel('ht-profiles')}<h3>Dos dimensiones, una pregunta</h3><div id="ht-scatter" class="thesis-panel"><label>Variable horizontal <select><option value="3">Tiempo de pantalla (h)</option><option value="4">Dependencia algorítmica (IDA)</option><option value="5">Externalización cognitiva</option><option value="6">Saturación cognitivo-digital (ISCD)</option><option value="7">Agencia epistémica</option></select></label><div class="cur-output" aria-live="polite"></div></div>${source('Tabla 8, p. 30. Puntos = medias de los tres grupos; no observaciones individuales, no línea ajustada. Kruskal–Wallis del deterioro entre perfiles: χ²=61,71, gl=2, p<0,001; no prueba diferencias por pares.')}<p>La vigilancia crítica frente a la IA puede coexistir con malestar y compulsividad: el perfil hiperconectado-crítico tiene la agencia media más alta y el saturado-delegativo presenta el mayor deterioro medio.</p>`),
+ chapter('ht-06','Tres formas de habitar la tecnología',`<p>El tiempo de pantalla diario promedia 6,21 horas (mediana 6,56; desviación estándar 3,40). El manuscrito describe una mediana mayor en Periodismo y menor en Ingeniería Civil Plan Común, con mayor dispersión en esta última. No reconstruimos cuartiles ni un histograma de horas a partir de una imagen.</p>${stats([['6,21 h','media diaria'],['6,56 h','mediana'],['3,40 h','desviación estándar']])}${source('Ilustración 3, pp. 24–25.')}<p>El análisis k-means identifica tres configuraciones a partir de cinco dimensiones estandarizadas. No son diagnósticos ni tipos fijos de persona. El resultado más interesante: tener más horas de pantalla no implica necesariamente mayor deterioro medio.</p>${stats([['245','casos de la tabla de perfiles'],['26,1 %','saturado-delegativo · n=64'],['30,6 %','hiperconectado-crítico · n=75'],['43,3 %','moderado-regulado · n=106']])}${panel('ht-profiles')}<h3>Dos dimensiones, una pregunta</h3><div id="ht-scatter" class="thesis-panel"><label>Variable horizontal <select><option value="3">Tiempo de pantalla (h)</option><option value="4">Dependencia algorítmica (IDA)</option><option value="5">Externalización cognitiva</option><option value="6">Saturación cognitivo-digital (ISCD)</option><option value="7">Agencia epistémica</option></select></label><div class="cur-output" aria-live="polite"></div></div>${source('Tabla 8, p. 30. Puntos = medias de los tres grupos; no observaciones individuales, no línea ajustada. Kruskal–Wallis del deterioro entre perfiles: χ²=61,71, gl=2, p<0,001; no prueba diferencias por pares.')}<p>La vigilancia crítica frente a la IA puede coexistir con malestar y compulsividad: el perfil hiperconectado-crítico tiene la agencia media más alta y el saturado-delegativo presenta el mayor deterioro medio.</p>`),
  chapter('ht-07','La compulsividad, no solo el tiempo',`<p>La regresión múltiple permite examinar asociaciones ajustadas entre dimensiones del habitus y el índice de deterioro de salud mental. En este modelo, IDA y género femenino presentan asociaciones estadísticamente significativas. Los demás intervalos incluyen cero.</p>${stats([['214','casos del modelo'],['19,8 %','variación explicada · R²'],['17,1 %','R² ajustado']])}<div class="thesis-panel" id="ht-reg"><label><input type="checkbox" id="ht-significant"> Mostrar solo asociaciones con p &lt; 0,05</label><div class="cur-output" aria-live="polite"></div></div>${source('Tabla 9, p. 31. Coeficientes, errores estándar e intervalos del 95 % publicados. El manuscrito no confirma que sean coeficientes estandarizados; no comparar magnitudes como efectos equivalentes.')}<p>No encontrar significación del tiempo de pantalla no prueba ausencia de efecto. Tampoco una asociación de género demuestra moderación: haría falta probar interacciones. El diseño transversal impide identificar dirección causal.</p>`),
  chapter('ht-08','Tecnología para el cuidado, no para sustituir vínculos',`<p>La disposición a compartir datos para el bienestar convive con el rechazo a sustituir a profesores y mentores por IA. La soberanía cognitiva plantea aquí un problema de diseño: quién gobierna los datos, con qué finalidad y bajo qué posibilidades de decisión humana.</p>${panel('ht-care')}${source('Tabla 7 e Ilustración 6, pp. 28–29. Acuerdo por ítem; preferencia de apoyo P42: n=275.')}<p>Una herramienta de autorregulación es una propuesta derivada, no una intervención evaluada. Tendría que minimizar datos, contar con consentimiento específico y permitir el acompañamiento humano; su eficacia requiere un estudio posterior.</p>`)
  ];
@@ -625,8 +659,8 @@ function mountThesis(p){
  nav.innerHTML=`<a href="#idea">La pregunta</a>${['Muestra','Socialización','IA','Atención','Cuerpo','Perfiles','Modelo','Cuidado'].map((s,i)=>`<a href="#ht-0${i+1}">${s}</a>`).join('')}<a href="#method">Método y límites</a><a href="#data">Fuentes</a>`;
  const status=document.querySelector('.reading .status');status.textContent='Lectura curatorial ampliada basada en el seminario de grado aportado por su autor (julio de 2026). Datos agregados; sin microdatos. Contenido en español.';
  tabs('ht-careers',[{label:'Tamaño',i:1,max:276,unit:'estudiantes',digits:0},{label:'Edad media',i:2,max:30,unit:'años'},{label:'Mujeres',i:3,max:100,unit:'%'},{label:'Primera generación',i:4,max:100,unit:'%'},{label:'Financiamiento estatal',i:7,max:100,unit:'%'},{label:'Trabajo remunerado',i:8,max:12,unit:'h/sem'},{label:'Tareas de cuidado',i:9,max:100,unit:'%'}],o=>bars(d.careers.map(r=>[r[0],r[o.i]]),o));
- tabs('ht-trajectory',[{label:'Comparar ambos grupos',i:0},{label:'Masculino',i:1},{label:'Femenino',i:2}],o=>{if(o.i)return bars(d.trajectory.map(r=>[r[0],r[o.i]]),{max:15,unit:'años'});return table(['Dispositivo','Masculino (años)','Femenino (años)'],d.trajectory.map(r=>[r[0],fmt(r[1]),fmt(r[2])]));});
- tabs('ht-platforms',[{label:'Redes sociales',rows:d.social},{label:'IA · tres más usadas',rows:d.tools},{label:'Cantidad de herramientas de IA',rows:d.toolCount}],o=>bars(o.rows));
+ tabs('ht-trajectory',[{label:'Comparar ambos grupos',i:0},{label:'Masculino',i:1},{label:'Femenino',i:2}],o=>{if(o.i)return bars(d.trajectory.map(r=>[r[0],r[o.i]]),{max:15,unit:'años'});return paired(d.trajectory);});
+ tabs('ht-platforms',[{label:'Redes sociales',rows:d.social},{label:'Herramientas de IA',rows:d.tools},{label:'Cantidad de herramientas de IA',rows:d.toolCount}],(o,i)=>i===2?histogram(o.rows):bars(o.rows));
  tabs('ht-ia',[{label:'Delegación epistémica',rows:d.delegation},{label:'Agencia epistémica',rows:d.agency}],o=>items(o.rows));
  tabs('ht-attention',[{label:'Todos los ítems',rows:d.attention},{label:'Autorregulación del uso',rows:d.attention.filter(r=>['P2','P1','P7','P6'].includes(r[0]))},{label:'Validación y desconexión',rows:d.attention.filter(r=>['P34a','P8','P34b'].includes(r[0]))}],o=>items(o.rows));
  tabs('ht-body',[{label:'Cuerpo y malestar',rows:d.body},{label:'Vida académica',rows:d.academic},{label:'Comparar todos',rows:[...d.body,...d.academic].sort((a,b)=>b[2]-a[2])}],o=>items(o.rows));
